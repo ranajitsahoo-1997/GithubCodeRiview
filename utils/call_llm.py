@@ -4,6 +4,8 @@ import logging
 import json
 import requests
 from datetime import datetime
+from dotenv import load_dotenv
+load_dotenv()
 
 # Configure logging
 log_directory = os.getenv("LOG_DIR", "logs")
@@ -97,15 +99,18 @@ def _call_llm_provider(prompt: str) -> str:
     payload = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.7,
+        # "temperature": 0.7,
+        # "max_token": 2000,
     }
 
     try:
+        print("before response")
         response = requests.post(url, headers=headers, json=payload)
         response_json = response.json() # Log the response
         logger.info("RESPONSE:\n%s", json.dumps(response_json, indent=2))
         #logger.info(f"RESPONSE: {response.json()}")
         response.raise_for_status()
+        print("response got also")
         return response.json()["choices"][0]["message"]["content"]
     except requests.exceptions.HTTPError as e:
         error_message = f"HTTP error occurred: {e}"

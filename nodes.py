@@ -154,6 +154,7 @@ For each abstraction, provide:
 List of file indices and paths present in the context:
 {file_listing_for_prompt}
 
+
 Format the output as a YAML list of dictionaries:
 
 ```yaml
@@ -173,12 +174,14 @@ Format the output as a YAML list of dictionaries:
     - 5 # path/to/another.js
 # ... up to {max_abstraction_num} abstractions
 ```"""
+        print("got prompt")
         response = call_llm(prompt, use_cache=(use_cache and self.cur_retry == 0))  # Use cache only if enabled and not retrying
-
+        print("response got",response)
         # --- Validation ---
-        yaml_str = response.strip().split("```yaml")[1].split("```")[0].strip()
-        abstractions = yaml.safe_load(yaml_str)
-
+        # yaml_str = response.strip().split("```yaml")[1].split("```")[0].strip()
+        print("yaml string also got")
+        abstractions = yaml.safe_load(response)
+        print("abstraction got")
         if not isinstance(abstractions, list):
             raise ValueError("LLM Output is not a list")
 

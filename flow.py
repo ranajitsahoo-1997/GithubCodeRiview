@@ -29,5 +29,6 @@ def create_tutorial_flow():
 
     # Create the flow starting with FetchRepo
     tutorial_flow = Flow(start=fetch_repo)
+    print(tutorial_flow)
 
     return tutorial_flow
